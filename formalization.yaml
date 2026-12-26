@@ -1,8 +1,8 @@
 {
   "version": "v0.4",
   "project": {
-    "name": "Limiting Néel and Pair Order Distributions in the Half-Filled Square-Lattice Hubbard Model",
-    "description": "Consider the canonical zero-temperature Fermi-Hubbard Hamiltonian with uniform nearest-neighbor hopping t > 0 and on-site interaction +U or -U (U > 0) at half filling (N_up + N_down = L^2) on periodic even square tori of side L >= 2 in an arbitrary injective fermionic mode ordering. Along every joint limit L -> infinity and t/U -> 0 at arbitrary relative rates, the repulsive squared staggered magnetization q_L and attractive untruncated s-wave pair density p_L converge to R^2 >= 81/10000 and 2R^2/3 >= 54/10000, respectively; along every unit axis, the single-observable spectral measures of staggered magnetization and attractive pseudospin converge weakly to Uniform[-R, R], while staggered charge converges weakly to Uniform[-2R, 2R]; all moments converge to the corresponding uniform moments with fourth-to-squared-second moment ratio (Binder ratio) 9/5; and every fixed ordered product of noncommuting magnetization or pseudospin components converges to the normalized surface integral over the sphere of radius R. On the spin-model side, the two-dimensional square-lattice spin-1/2 Heisenberg antiferromagnet admits a unique translation-invariant isotropic energy-density minimizer, whose single-component Bragg mass at (pi, pi) equals R^2/3 >= 27/10000. Auxiliary theorems in the verified build closure also establish convergence of all fixed-site local spin and checkerboard-signed pair correlation words to this unique isotropic minimizer, agreement of both iterated limit orders, and existence of the strong-coupling-first ordinary inner limit.",
+    "name": "Exact Néel and Pair Order-Parameter Distributions in the Strong-Coupling Half-Filled Square-Lattice Hubbard Model",
+    "description": "On any finite periodic square torus of even side length L >= 2 with uniform nearest-neighbor hopping t > 0 and on-site interaction +U or -U (U > 0), the canonical half-filled ground state of the two-dimensional Fermi-Hubbard model is a unique singlet whose mean staggered magnetization (+U) and s-wave pair or staggered charge amplitude (-U) vanish identically. Along every joint strong-coupling thermodynamic limit L -> infinity and t/U -> 0+ with no restriction on the relative rate, minimizing the canonical half-filled Hamiltonian without symmetry, spin-balance, or mode-ordering constraints, we prove that along any fixed unit axis both the repulsive staggered magnetization and the attractive pseudospin (combining uniform s-wave pairing with half the staggered charge) converge weakly in spectral measure to Uniform[-R, R], while the staggered charge converges weakly to Uniform[-2R, 2R]. Consequently, the repulsive squared staggered magnetization and attractive pair density converge to R^2 >= 81/10000 and 2R^2/3 >= 54/10000, all odd moments vanish, all 2k-th moments converge to R^(2k)/(2k+1) (and (2R)^(2k)/(2k+1) for staggered charge), the Binder fourth-to-squared-second moment ratio converges universally to 9/5, and the ground-state expectation of every fixed ordered product of staggered magnetization or pseudospin components converges to the corresponding normalized surface integral over the sphere of radius R. On the spin-model side, the two-dimensional square-lattice spin-1/2 Heisenberg antiferromagnet admits a unique translation-invariant isotropic energy-density minimizer (without restricting to periodic-torus limits), whose single-component Bragg weight at (pi, pi) equals R^2/3 >= 27/10000; auxiliary theorems in the verified Solution closure prove that the ground-state expectation of every fixed-site local spin ladder word (+U) and checkerboard-signed pair word (-U) converges directly to this unique state, that both iterated lower and upper limit orders agree for the squared staggered magnetization and pair density, and that the strong-coupling-first ordinary inner limit exists. Existence of an ordinary thermodynamic limit at fixed positive t/U > 0 lies outside the scope of these results.",
     "authors": [
       "Kou Misaki"
     ],
@@ -58,12 +58,12 @@
       },
       {
         "method": "Lean tactics and deterministic generation of numerical certificates",
-        "note": "All numerical inequalities certifying R^2 >= 81/10000 are represented as explicit Lean proof terms under Hubbard/Trial/ and XXZ/ and checked directly by the Lean kernel and con-ron."
+        "note": "All numerical inequalities certifying R^2 >= 81/10000 are represented as explicit Lean proof terms under Hubbard/Trial/ and XXZ/ and checked directly by the Lean 4.36.0 kernel and stock leanchecker."
       }
     ]
   },
   "status": {
-    "scope": "Canonical half filling on even square tori (side L >= 2 for HalfFilled.neel_distribution; side L >= 4 for fixed-site local words and iterated/inner-limit auxiliary theorems). Contains 3,098 Lean 4.36.0 module files (3,097 in the Solution build closure plus the independent Mathlib-only Challenge.lean).",
+    "scope": "Canonical half filling on even square tori with t > 0, U > 0 (side L >= 2 for HalfFilled.neel_distribution; side L >= 4 for fixed-site local words and iterated/inner-limit auxiliary theorems). Contains 3,098 Lean 4.36.0 module files (3,097 in the Solution build closure plus the independent Mathlib-only Challenge.lean).",
     "main_results": [
       "HalfFilled.neel_distribution"
     ],
@@ -81,7 +81,7 @@
   },
   "fidelity": {
     "divergences": [
-      "Uniform nearest-neighbor hopping on two-dimensional even square tori at zero temperature and exact canonical half filling only; existence of an ordinary thermodynamic limit at fixed positive t/U > 0 is outside the stated theorems.",
+      "Uniform nearest-neighbor hopping t > 0 and interaction +/-U (U > 0) on two-dimensional even square tori at zero temperature and exact canonical half filling only; existence of an ordinary thermodynamic limit at fixed positive t/U > 0 is outside the stated theorems.",
       "At minimal side L = 2, the positive-direction link sum in H counts each undirected periodic edge twice; Hubbard/SmallTorus.lean additionally proves the exact identity p_2 = 2q_2/3 for the single-counted four-bond 2x2 torus.",
       "Challenge.lean intentionally contains one sorry placeholder at HalfFilled.neel_distribution for independent specification comparison; Solution.lean does not import Challenge.lean and has sorry_count = 0.",
       "Auxiliary theorems (Hubbard.SpinWords.local_words, Hubbard.Problem.complete, Hubbard.Problem.orders, Hubbard.Problem.coupling_first) are compiled within the Solution closure alongside the single main target HalfFilled.neel_distribution."
@@ -89,6 +89,6 @@
   },
   "review": {
     "status": "self-assessed",
-    "notes": "Kou Misaki is the author and responsible maintainer. Licensed under Apache-2.0. AI-assisted self-assessment and archived Lean 4.36.0 + con-ron verification only. No independent human peer review, source-author endorsement, or external registry acceptance is claimed."
+    "notes": "Kou Misaki is the author and responsible maintainer. Licensed under Apache-2.0. AI-assisted self-assessment with archived standalone Lean 4.36.0 + stock leanchecker kernel replay and parent-closure con-ron verification only. No independent human peer review, source-author endorsement, or external registry acceptance is claimed."
   }
 }

@@ -1,12 +1,13 @@
-# Limiting Néel and Pair Order Distributions in the Half-Filled Square-Lattice Hubbard Model
+# Exact Néel and Pair Order-Parameter Distributions in the Strong-Coupling Half-Filled Square-Lattice Hubbard Model
 
 This standalone Lean 4.36.0 formalization proves the exact zero-temperature
-limiting probability distributions of the macroscopic order parameters, all
-ordered noncommuting spherical surface integrals, and fixed-site local
-correlation limits for the half-filled two-dimensional square-lattice
-Fermi--Hubbard model (both repulsive $+U$ and attractive $-U$) along every joint
-strong-coupling thermodynamic limit $\ell \to \infty$, $t/U \to 0$ at arbitrary
-relative rates.
+limiting probability distributions of the macroscopic order parameters, the
+ground-state expectations of all fixed ordered noncommuting spin and pseudospin
+products, and all fixed-site local spin and checkerboard-signed pair correlation
+words for the half-filled two-dimensional square-lattice Fermi--Hubbard model
+(both repulsive $+U$ and attractive $-U$, with $t > 0$ and $U > 0$) along every
+joint strong-coupling thermodynamic limit $\ell \to \infty$, $t/U \to 0^+$ at
+arbitrary relative rates.
 
 [Independent specification](Challenge.lean) · [Proof entry point](Solution.lean) ·
 [Core proof export](Hubbard/Final.lean) · [Verification record](docs/Verification.md) ·
@@ -151,10 +152,15 @@ The repository is completely self-contained (3,098 Lean 4.36.0 `.lean` files
 comprising `Challenge.lean`, `Solution.lean`, `Spec.lean`, 922 `Hubbard/`
 modules including 118 generated `Hubbard/Trial/` certificates, 35 `XY/`
 modules, and 2,138 `XXZ/` modules) and requires no parent repository or Python
-generator. See [`docs/Verification.md`](docs/Verification.md) for the archived
-x86-64 Linux build logs (24,441 Lean jobs, 14 axiom-audited declarations, and
-`con-ron --verified` replay of 14,649 modules / 75,457 import edges) and full
-source SHA-256 digests.
+generator. See [`docs/Verification.md`](docs/Verification.md) for the full
+standalone x86-64 Linux verification record (resumed `lake build Solution`
+5,795.51 s with zero OOM, stock `leanchecker --fresh` replay of all 11,542
+external modules plus per-module replay of all 3,097 local modules across
+14,639 closure modules / 62,646 distinct edges and 54,569 local theorems with
+zero custom axioms, and all 6 audited top-level declarations strictly on
+`[propext, Classical.choice, Quot.sound]`), archived development-closure
+`con-ron --verified` logs (14,649 modules / 75,457 edges), and source SHA-256
+digests.
 
 ```sh
 lake exe cache get

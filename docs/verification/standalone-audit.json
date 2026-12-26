@@ -1,0 +1,235 @@
+{
+  "build": {
+    "axioms_sha256": "0c556c61880cc05c2ca81fe1f8b52fd01dee28ecae90a6e3926af9d2c50b49d1",
+    "built_per_log": [
+      2463,
+      634
+    ],
+    "changed_nonbuild_files": [
+      "NOTICE",
+      "README.md",
+      "formalization.yaml"
+    ],
+    "cpu_max": "800000 100000",
+    "dependencies": {
+      "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+      "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+    },
+    "elapsed_s": 5799,
+    "end_utc": "2026-12-26T20:05:19Z",
+    "exit": 0,
+    "lake_build": {
+      "peak_process_kib": 23401124,
+      "system_s": 1332.3,
+      "user_s": 37663.19,
+      "wall_s": 5795.51
+    },
+    "lake_manifest_sha256": "2282d3f3a90e8c6da39d20965a62abfdb3a2b012a7f6b9f942f259f3bb2c5ffc",
+    "limit_bytes": 90194313216,
+    "oom_kill": 0,
+    "peak_bytes": 82178695168,
+    "prior_snapshot_sha256": "d5208259ca1fdf11a59831dad1004118e1ca9665bdf6f67dd22c84546db86cf4",
+    "prior_source_modules_matched": 3096,
+    "source_headers_sha256": "c9f9cbf62f9841b3eca9d2a301984facc60d42899433c1250a7d23930a5f58f8",
+    "source_inventory_sha256": "1765ed48b1b67d770ed1ab060cd40c38ee08ab5442fceb588930d754f9cea009",
+    "start_utc": "2026-12-26T18:28:40Z"
+  },
+  "closure": {
+    "distinct_import_edges": 62646,
+    "modules": 14639,
+    "sha256": "61b6e5a5bae8a89e02ccb5d1716637c0c04d116230cd2429d3eb6d616b70dada"
+  },
+  "fresh": {
+    "cpu_max": "600000 100000",
+    "end_utc": "2026-12-26T19:03:35Z",
+    "exit": 0,
+    "external_graph_sha256": "7f5d8c6e80d988b8cc86a1b042021f1fdbbeb985aac46cb6ca48b684b5626e56",
+    "external_inventory_sha256": "856bc91d8fff4679448348a26b67afd5a157ba066f506a2616e6284e3742b9f0",
+    "external_modules": 11542,
+    "external_olean_parts": 34626,
+    "external_root_sha256": "99c3e6e3e381c748b1488ab718932f66908220de76ca9adfb67acbd2976fc521",
+    "external_unchanged_since_replay_started": true,
+    "fresh_replay": {
+      "peak_process_kib": 9542968,
+      "system_s": 11.67,
+      "user_s": 2014.41,
+      "wall_s": 2026.88
+    },
+    "limit_bytes": 34359738368,
+    "oom_kill": 0,
+    "peak_bytes": 2731122688,
+    "prior_snapshot_sha256": "d5208259ca1fdf11a59831dad1004118e1ca9665bdf6f67dd22c84546db86cf4",
+    "replay": "replaying HubbardPrerequisites with --fresh",
+    "start_utc": "2026-12-26T18:29:46Z",
+    "toolchain_commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+    "tools_sha256": {
+      "bin/lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+      "bin/leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+      "src/lean/Lean/Replay.lean": "251ed00e1cedd95c5d1fc4104ac191beb1de618abbc2fc49319ff0e37d139329",
+      "src/lean/LeanChecker.lean": "4a406b8ed95da0377206600b7b00a03bedc05102c0fadad641ffe0bfdb95122f"
+    }
+  },
+  "local": {
+    "declarations_sha256": "57f72950c0d49bd0bf08c0498be70c6d4602f11bf514f2a0149655eb55779107",
+    "excluded_by_kind": {
+      "partial": 112,
+      "unsafe": 5
+    },
+    "jobs": {
+      "numeric2": {
+        "accepted": 29,
+        "cpu_max": "600000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T18:45:53Z",
+        "exit": 130,
+        "limit_bytes": 34359738368,
+        "oom_kill": 0,
+        "peak_bytes": 29241860096,
+        "start_utc": "2026-12-26T18:32:16Z"
+      },
+      "numeric3a": {
+        "accepted": 8,
+        "cpu_max": "600000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T18:48:05Z",
+        "exit": 143,
+        "limit_bytes": 34359738368,
+        "oom_kill": 2,
+        "peak_bytes": 34359738368,
+        "start_utc": "2026-12-26T18:45:56Z"
+      },
+      "numeric3b": {
+        "accepted": 7,
+        "cpu_max": "600000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T18:54:07Z",
+        "exit": 143,
+        "limit_bytes": 34359738368,
+        "oom_kill": 2,
+        "peak_bytes": 34359738368,
+        "start_utc": "2026-12-26T18:46:12Z"
+      },
+      "numeric3c": {
+        "accepted": 9,
+        "cpu_max": "600000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T18:51:19Z",
+        "exit": 143,
+        "limit_bytes": 34359738368,
+        "oom_kill": 1,
+        "peak_bytes": 34359738368,
+        "start_utc": "2026-12-26T18:47:27Z"
+      },
+      "numeric3d": {
+        "accepted": 6,
+        "cpu_max": "600000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T18:56:54Z",
+        "exit": 130,
+        "limit_bytes": 34359738368,
+        "oom_kill": 0,
+        "peak_bytes": 23424577536,
+        "start_utc": "2026-12-26T18:49:21Z"
+      },
+      "numeric4a": {
+        "accepted": 217,
+        "cpu_max": "800000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T19:56:21Z",
+        "exit": 130,
+        "limit_bytes": 90194313216,
+        "oom_kill": 0,
+        "peak_bytes": 48605351936,
+        "start_utc": "2026-12-26T18:48:39Z"
+      },
+      "numeric4b": {
+        "accepted": 229,
+        "cpu_max": "800000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T20:05:13Z",
+        "exit": 0,
+        "limit_bytes": 90194313216,
+        "oom_kill": 0,
+        "peak_bytes": 42977316864,
+        "start_utc": "2026-12-26T18:54:09Z"
+      },
+      "numeric4c": {
+        "accepted": 216,
+        "cpu_max": "800000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T19:51:13Z",
+        "exit": 0,
+        "limit_bytes": 90194313216,
+        "oom_kill": 0,
+        "peak_bytes": 37929435136,
+        "start_utc": "2026-12-26T18:51:46Z"
+      },
+      "numeric4d": {
+        "accepted": 210,
+        "cpu_max": "800000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T19:51:49Z",
+        "exit": 0,
+        "limit_bytes": 90194313216,
+        "oom_kill": 0,
+        "peak_bytes": 37940588544,
+        "start_utc": "2026-12-26T18:57:04Z"
+      },
+      "numeric5a": {
+        "accepted": 1,
+        "byte_comparison": {
+          "checker_finished_epoch": 1798315840.8810768,
+          "compared_directory_files": 351,
+          "compared_parts": {
+            "PanelsReceipt0.olean": "defce4264e9ec93f5d801e9c7854aa251b281607e22f6aef9b1580b258251b9e",
+            "PanelsReceipt0.olean.private": "cb0b6f51f24b02d2c909120a86995f7f4842882fb527c145b71e6bf153df8d01",
+            "PanelsReceipt0.olean.server": "0927d1e95756ae670eb3bcb6fe4029e0b6b4df2f58353d74cdc34d8eabf720bd"
+          },
+          "compared_target_bytes": 585392,
+          "matched_epoch": 1798315841.0342162,
+          "module": "Hubbard.Trial.PanelsReceipt0",
+          "original_source_sha256": "4495d13c97885caca28150bf2ae7357bf48d67e08da7f7c91b67eadc7d783d00",
+          "start_epoch": 1798314934.438336,
+          "unchanged_local_dependencies": 2099
+        },
+        "cpu_max": "800000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T20:10:41Z",
+        "exit": 0,
+        "limit_bytes": 90194313216,
+        "oom_kill": 0,
+        "peak_bytes": 1956278272,
+        "start_utc": "2026-12-26T19:55:34Z"
+      },
+      "regular2": {
+        "accepted": 2165,
+        "cpu_max": "1600000 100000",
+        "diagnostics": 0,
+        "end_utc": "2026-12-26T20:05:25Z",
+        "exit": 0,
+        "limit_bytes": 34359738368,
+        "oom_kill": 0,
+        "peak_bytes": 6883086336,
+        "start_utc": "2026-12-26T18:32:11Z"
+      }
+    },
+    "local_header_axioms": 0,
+    "local_header_constants": 101330,
+    "local_header_theorems": 54569,
+    "local_header_unsafe_or_partial": 117,
+    "local_modules": 3097,
+    "name_and_part_hashes_sha256": "67dc9a98a2d2bcf71a7864c4b875cd77556fffdd4122d503835ae4135d1d87fd",
+    "olean_parts": 9291,
+    "peak_process_kib": 27265656,
+    "sum_cpu_s": 65601.31,
+    "sum_process_elapsed_s": 66053.37,
+    "unsafe_or_partial_theorems": 0
+  }
+}

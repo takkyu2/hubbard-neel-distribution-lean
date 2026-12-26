@@ -24,23 +24,68 @@ under `Hubbard/Trial/`), and `Spec.lean` libraries.
 
 All `.lean` source files, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, and `comparator.json` are preserved byte for byte from the verified extraction closure.
 
-## Archived x86-64 Linux Verification Evidence
+## Standalone Stock Lean 4.36.0 Kernel Replay (2026-12-26 UTC)
 
-The complete `Hubbard.Final` proof closure was built and audited on x86-64 Linux
-under Lean 4.36.0 and Mathlib `v4.36.0`. Archived transcripts are included under
-[`docs/verification/`](verification/):
+The standalone `Solution` package (all **3,096** upstream proof source modules
+matched byte for byte against the extraction inventory `1765ed48b1b67d77...`,
+plus the standalone entry `Solution.lean`) was built and replayed on x86-64
+Linux using Lean 4.36.0 and its stock `leanchecker`. Archived machine records
+are included in [`docs/verification/standalone-audit.json`](verification/standalone-audit.json)
+and [`docs/verification/standalone-axioms.txt`](verification/standalone-axioms.txt):
 
-1. **Standard Lean kernel build ([`final-build.txt`](verification/final-build.txt))**:
-   - `lake build +Hubbard.Final` completed with exit code `0` across **24,441 jobs**.
-   - Follow-up `lake --no-build build +Hubbard.Final +Check` reported all targets up to date across **24,451 jobs**.
-   - Peak RAM during compilation of the generated isotropic radius certificates (`Hubbard.Trial.*`) was 76.8 GB.
-2. **Axiom audit ([`final-axioms.txt`](verification/final-axioms.txt))**:
-   - All **14** audited top-level declarations (`Hubbard.Interface.{large,tail,interval,area_eq,finite_claim,scalars,moments,mixed,laws,solution}`, `Hubbard.Problem.{complete,unique_minimum,Simultaneous.surface_moments}`, and `Hubbard.SpinWords.local_words`) depend exclusively on Lean's three standard axioms:
-     `[propext, Classical.choice, Quot.sound]`.
-   - Zero `sorry`, zero `admit`, zero custom `axiom`, and zero `native_decide` appear anywhere in the `Solution` closure.
-3. **Independent external kernel replay ([`coverage-478.txt`](verification/coverage-478.txt))**:
-   - Checked with `con-ron --verified` (binary SHA-256 `ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de`).
-   - Accepted a cumulative acyclic dependency graph of **14,649 modules** and **75,457 import edges** (14,100 verified base modules including the generated radius certificates plus 549 additional Hubbard proof modules), with all source and `.olean` hashes rechecked.
+1. **Standalone `lake build Solution`**:
+   - Resumed build completed cleanly (`exit = 0`, `oom_kill = 0`) in **5,795.51 s**
+     wall time (cgroup peak 76.53 GiB; single-process peak RSS 22.32 GiB),
+     compiling all 3,097 local modules (2,463 before resume + 634 after resume
+     with identical Lean sources and build inputs).
+   - Lean verified directly that `HalfFilled.neel_distribution` has type
+     `HalfFilled.Target` and `Hubbard.Problem.complete` has type
+     `Hubbard.Problem.Complete`.
+2. **Standalone axiom audit ([`standalone-axioms.txt`](verification/standalone-axioms.txt))**:
+   - All **6** audited declarations (`HalfFilled.neel_distribution`,
+     `Hubbard.Interface.solution`, `Hubbard.Problem.complete`,
+     `Hubbard.Problem.unique_minimum`,
+     `Hubbard.Problem.Simultaneous.surface_moments`, and
+     `Hubbard.SpinWords.local_words`) depend exclusively on Lean's three
+     standard axioms: `[propext, Classical.choice, Quot.sound]`.
+3. **Stock `leanchecker` external `--fresh` replay**:
+   - All **11,542** external dependency modules (**34,626** `.olean` parts,
+     rooted at the 80 direct external imports) were replayed from an empty
+     kernel environment (`--fresh`) in **2,026.88 s** (`exit = 0`,
+     `oom_kill = 0`, peak RSS 9.10 GiB), with all external `.olean` hashes
+     verified unchanged throughout.
+4. **Stock `leanchecker` local module replay and declaration inventory**:
+   - All **3,097** local modules (**9,291** `.olean` parts) were replayed in
+     their import environments with zero missing or duplicated modules and zero
+     diagnostics (total CPU time 65,601.31 s, peak single-check RSS 26.00 GiB).
+   - Combined `Solution` reachability closure: **14,639 modules** and **62,646**
+     distinct import edges (`closure` SHA-256 `61b6e5a5bae8a89e...`).
+   - Local module headers contain **101,330** declarations including **54,569**
+     theorems, **0** custom axioms, and **0** unsafe or partial theorems (the
+     117 non-theorem helpers skipped by Lean's `Replay.lean` consist of 112
+     `._unsafe_rec` partial and 5 `._impl` unsafe definitions).
+
+## Prior Development-Closure Verification Logs
+
+Archived transcripts from the full x86-64 Linux development-tree build (which
+used the same 3,096 proof source modules inside a broader development graph)
+are also retained under [`docs/verification/`](verification/):
+
+1. **Development-tree Lean build ([`final-build.txt`](verification/final-build.txt))**:
+   - `lake build +Hubbard.Final` completed with exit code `0` across **24,441 jobs**;
+     follow-up `lake --no-build build +Hubbard.Final +Check` reported **24,451 jobs**
+     up to date.
+2. **Development-tree axiom audit ([`final-axioms.txt`](verification/final-axioms.txt))**:
+   - All **14** audited top-level declarations depend exclusively on
+     `[propext, Classical.choice, Quot.sound]`, with zero `sorry`, zero `admit`,
+     zero custom `axiom`, and zero `native_decide`.
+3. **External `con-ron` replay on development closure ([`coverage-478.txt`](verification/coverage-478.txt))**:
+   - Independent checker `con-ron --verified` (binary SHA-256
+     `ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de`) accepted
+     a cumulative acyclic dependency graph of **14,649 modules** and **75,457**
+     import edges (14,100 base modules including the generated radius
+     certificates plus 549 additional Hubbard proof modules), rechecking all
+     source and `.olean` hashes.
 
 ## Reproducing Locally
 
@@ -68,8 +113,11 @@ the single expected warning for the placeholder `sorry` at
 
 ## Scope and Disclaimers
 
-- The Lean kernel and `con-ron` directly check every numerical inequality
-  underlying $R^2 \ge 81/10000$; no floating-point calculation or external
-  solver verdict is trusted as an axiom.
-- No independent human peer review, source-author endorsement, or external
-  registry acceptance (including Palomar Registry acceptance) is claimed.
+- The Lean 4.36.0 kernel and stock `leanchecker` directly check every numerical
+  inequality underlying $R^2 \ge 81/10000$; no floating-point calculation or
+  external solver verdict is trusted as an axiom.
+- The standalone stock `leanchecker` replay applies `--fresh` to the 11,542
+  external modules and per-module replay to the 3,097 local modules; it does
+  not claim a single-process `--fresh Solution` run or acceptance by an
+  external proof registry (including Palomar Registry).
+- No independent human peer review or source-author endorsement is claimed.
