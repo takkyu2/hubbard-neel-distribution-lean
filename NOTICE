@@ -1,0 +1,29 @@
+Limiting Néel and Pair Order Distributions in the Half-Filled Square-Lattice Hubbard Model
+Lean 4 Formalization
+
+Copyright 2026 Kou Misaki
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not
+use this repository except in compliance with the License. See LICENSE for
+the full license text.
+
+Under the author's research direction, OpenAI Codex contributed substantially
+to mathematical proof development, Lean 4 formalization, numerical certificate
+generation, packaging, and documentation, as recorded in formalization.yaml.
+
+The bundled XY/ and XXZ/ modules incorporate certified square-lattice spin-1/2
+XXZ and XY formalizations from the companion repository
+https://github.com/takkyu2/square-xxz-lean
+(Zenodo DOI: 10.5281/zenodo.25539691).
+
+The two-dimensional strong-coupling comparison adapts ideas from
+Ansh Mishra and Aryan Senthilkumar, "Néel order at strong coupling in the
+half-filled Hubbard model", arXiv:2612.23527v3. This repository contains a
+self-contained two-dimensional formalization and further results (isotropic
+Heisenberg uniqueness, full limiting probability distributions, ordered
+spherical surface integrals, and fixed-site local correlation word limits).
+No source-author endorsement is claimed.
+
+Lean 4, Mathlib, and the pinned Lake dependencies listed in lake-manifest.json
+are external packages subject to their own licenses and notices and are not
+bundled in this repository.

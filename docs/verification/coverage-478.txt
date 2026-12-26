@@ -1,0 +1,14 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+ef7244959fe53aa85dfab5ce08ae0d53c3830f24258871620c8c10957287d5de  /usr/local/bin/con-ron
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+be9d7b19d43981e7161faae71a19d63d4444e3cc86f498704383f65cbb18563a  lakefile.toml
+2282d3f3a90e8c6da39d20965a62abfdb3a2b012a7f6b9f942f259f3bb2c5ffc  lake-manifest.json
+con-ron: graph: acyclic: 14100 modules, 73660 import edges
+con-ron: accepted 14100 modules, one worker each (--verified)
+Graph accepted and source and object hashes rechecked.
+done-verifyRadius
+con-ron: graph: acyclic: 14649 modules, 75457 import edges
+auto: idle=23.0 cpu-cap=12 available=32.0 GiB jobs=12
+Complete coverage: 14100 base + 549 additional modules, 75457 edges. All hashes rechecked.
+d5208259ca1fdf11a59831dad1004118e1ca9665bdf6f67dd22c84546db86cf4  .lake/schedule/coverage478/all.json

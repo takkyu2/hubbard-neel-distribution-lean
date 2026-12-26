@@ -1,0 +1,6 @@
+$ lake build +Hubbard.Final
+✔ [24430/24441] Built Hubbard.CheckSpin (2.2s)
+✔ [24440/24441] Built Hubbard.Final (2.9s)
+Build completed successfully (24441 jobs).
+$ lake --no-build build +Hubbard.Final +Check
+All targets up-to-date (24451 jobs).
